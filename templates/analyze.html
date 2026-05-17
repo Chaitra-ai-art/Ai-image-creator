@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<div class="result-card">
+
+<img src="/uploads/{{filename}}" class="img-fluid rounded result-image">
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="result-card">
+
+<h4>AI Caption</h4>
+<p>{{caption}}</p>
+
+<h4>Detected Objects</h4>
+<p>{{objects}}</p>
+
+{% if answer %}
+<h4>AI Answer</h4>
+<p>{{answer}}</p>
+{% endif %}
+
+<hr>
+
+<form action="/ask" method="POST">
+
+<input type="hidden" name="filename" value="{{filename}}">
+
+<input type="text" name="question"
+class="form-control custom-input mb-3"
+placeholder="Ask question about image">
+
+<button class="btn auth-btn">
+Ask AI
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

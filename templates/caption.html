@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="page-card">
+
+            <h2 class="fw-bold mb-2">Image Analysis</h2>
+
+            <p class="text-muted mb-4">
+                Upload an image to generate caption and description using BLIP.
+            </p>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Choose Image</label>
+
+                    <input
+                        type="file"
+                        name="image"
+                        class="form-control custom-input"
+                        accept="image/*"
+                        required
+                    >
+                </div>
+
+                <button class="btn primary-btn">
+                    Analyze Image
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

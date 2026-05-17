@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero-section">
+    <div class="hero-content">
+        <span class="badge-glow">AI Powered Web Application</span>
+
+        <h1>Universal AI Image Understanding & Generation System</h1>
+    </div>
+</section>
+
+<div class="row g-4 mt-4">
+
+    <div class="col-lg-3 col-md-6">
+        <a href="{{ url_for('upload') }}" class="feature-link">
+            <div class="modern-card card-blue">
+                <div class="card-icon">🖼️</div>
+                <h3>Image Analysis</h3>
+                <p>Upload an image and generate a smart caption.</p>
+                <span>Open Module →</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a href="{{ url_for('detect_vqa') }}" class="feature-link">
+            <div class="modern-card card-purple">
+                <div class="card-icon">🎯</div>
+                <h3>Object Detection & VQA</h3>
+                <p>Detect objects and ask questions about the image.</p>
+                <span>Open Module →</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a href="{{ url_for('generate') }}" class="feature-link">
+            <div class="modern-card card-pink">
+                <div class="card-icon">🎨</div>
+                <h3>AI Image Generation</h3>
+                <p>Create beautiful AI images from text prompts.</p>
+                <span>Open Module →</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a href="{{ url_for('history') }}" class="feature-link">
+            <div class="modern-card card-green">
+                <div class="card-icon">📜</div>
+                <h3>History</h3>
+                <p>View, delete, and clear your previous AI results.</p>
+                <span>Open Module →</span>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

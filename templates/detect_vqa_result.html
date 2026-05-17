@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="result-section">
+    <h2>Object Detection & VQA Result</h2>
+
+    <div class="row g-4 mt-3">
+        <div class="col-md-6">
+            <div class="image-card">
+                <h4>Original Image</h4>
+                <img src="{{ url_for('static', filename=original_image.replace('static/', '').replace('\\', '/')) }}" class="result-image">
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="image-card">
+                <h4>Detected Image</h4>
+                <img src="{{ url_for('static', filename=detected_image.replace('static/', '').replace('\\', '/')) }}" class="result-image">
+            </div>
+        </div>
+    </div>
+
+    <div class="result-text">
+        <h4>Detected Objects</h4>
+        <p>{{ objects }}</p>
+    </div>
+
+    <div class="result-text">
+        <h4>Question</h4>
+        <p>{{ question }}</p>
+
+        <h4>Answer</h4>
+        <p>{{ answer }}</p>
+    </div>
+
+    <a href="{{ url_for('detect_vqa') }}" class="primary-btn mt-3">Try Another Image</a>
+</div>
+
+{% endblock %}

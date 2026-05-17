@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-layout">
+    <div class="tool-info">
+        <span class="badge-glow">Stable Diffusion</span>
+
+        <h1>AI Image Generation</h1>
+
+        <p>
+            Enter a creative text prompt and generate an AI image using Stable Diffusion.
+        </p>
+    </div>
+
+    <div class="tool-card">
+        <form method="POST" action="{{ url_for('generate') }}">
+            <textarea name="prompt" class="form-control" rows="5"
+                      placeholder="Example: A realistic futuristic city at sunset, cinematic lighting, ultra detailed"
+                      required>{{ prompt }}</textarea>
+
+            <button type="submit" class="primary-btn w-100 mt-3">
+                Generate Image
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if generated_image %}
+<div class="result-section mt-5">
+    <h2>Generated Image</h2>
+
+    <img src="{{ url_for('static', filename=generated_image.replace('static/', '').replace('\\', '/')) }}" class="result-image">
+
+    <div class="result-text">
+        <h4>Prompt</h4>
+        <p>{{ prompt }}</p>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

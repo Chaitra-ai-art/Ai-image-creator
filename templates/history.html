@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="history-header">
+    <div>
+        <h1>Activity History</h1>
+        <p>All your image analysis, object detection, VQA, and generated image results.</p>
+    </div>
+
+    {% if records %}
+    <a href="{{ url_for('clear_history') }}" class="danger-btn"
+       onclick="return confirm('Are you sure you want to clear all history?')">
+        Clear All
+    </a>
+    {% endif %}
+</div>
+
+{% if records %}
+<div class="row g-4">
+    {% for item in records %}
+    <div class="col-lg-4 col-md-6">
+        <div class="history-card">
+
+            {% if item["image_path"] %}
+            <img src="{{ url_for('static', filename=item['image_path'].replace('static/', '').replace('\\', '/')) }}" class="history-img">
+            {% endif %}
+
+            <div class="history-body">
+                <span class="history-type">{{ item["result_type"] }}</span>
+
+                <p>{{ item["result_text"] }}</p>
+
+                <small>{{ item["created_at"] }}</small>
+
+                <a href="{{ url_for('delete_history', history_id=item['id']) }}"
+                   class="delete-link"
+                   onclick="return confirm('Delete this history item?')">
+                    Delete
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h2>No History Found</h2>
+    <p>Your AI results will appear here after using the modules.</p>
+</div>
+{% endif %}
+
+{% endblock %}

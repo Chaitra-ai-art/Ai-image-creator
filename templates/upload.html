@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-layout">
+    <div class="tool-info">
+        <span class="badge-glow">BLIP Image Captioning</span>
+
+        <h1>Image Analysis & Captioning</h1>
+
+        <p>
+            Upload an image and the BLIP model will understand the visual content
+            and generate a meaningful caption.
+        </p>
+    </div>
+
+    <div class="tool-card">
+        <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data">
+
+            <label class="form-label fw-bold">Select Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+
+            <button type="submit" class="primary-btn w-100 mt-3">
+                Analyze Image
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

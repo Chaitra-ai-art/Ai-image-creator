@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <div class="col-lg-6">
+        <div class="page-card">
+            <h3 class="fw-bold mb-3">Uploaded Image</h3>
+
+            <img
+                src="/uploads/{{filename}}"
+                class="result-img"
+                alt="Uploaded Image"
+            >
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="page-card">
+
+            <span class="badge-soft">BLIP Image Analysis</span>
+
+            <hr>
+
+            <h4 class="fw-bold">Generated Description</h4>
+
+            <p class="fs-5">
+                {{caption}}
+            </p>
+
+            <a href="/caption" class="btn primary-btn mt-3">
+                Analyze Another Image
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

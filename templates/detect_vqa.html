@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="tool-layout">
+    <div class="tool-info">
+        <span class="badge-glow">YOLOv8 + BLIP VQA</span>
+
+        <h1>Object Detection & Visual Question Answering</h1>
+
+        <p>
+            Upload an image to detect objects using YOLOv8.
+            You can also ask a question about the uploaded image.
+        </p>
+    </div>
+
+    <div class="tool-card">
+        <form method="POST" action="{{ url_for('detect_vqa') }}" enctype="multipart/form-data">
+
+            <label class="form-label fw-bold">Select Image</label>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+
+            <textarea name="question" class="form-control mt-3" rows="3"
+                      placeholder="Ask question: What is in the image?"></textarea>
+
+            <button type="submit" class="primary-btn w-100 mt-3">
+                Detect Objects & Answer
+            </button>
+
+        </form>
+    </div>
+</div>
+
+{% endblock %}

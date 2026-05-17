@@ -1,0 +1,14 @@
+flask
+torch
+torchvision
+torchaudio
+transformers
+pillow
+opencv-python
+numpy
+ultralytics
+diffusers
+accelerate
+sentencepiece
+huggingface_hub
+safetensors
